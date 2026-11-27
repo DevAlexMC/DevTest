@@ -31,3 +31,12 @@ article:hover, .features > div:hover, .button:hover, .hover-lift:hover { transfo
 :root{--hover-lift:-8px;--hover-duration:450ms;--reveal-duration:950ms;--reveal-distance:48px;--motion-ease:cubic-bezier(.16,1,.3,1)}
 article,.features>div,.button,.hover-lift{transition:transform var(--hover-duration) var(--motion-ease),border-color .35s,background-color .35s,box-shadow .45s;}
 article:hover,.features>div:hover{box-shadow:0 18px 40px #0006;}
+
+/* V9: aparición escalonada, independiente del hover */
+:root { --reveal-distance: 26px; --reveal-duration: 780ms; --hover-lift: -7px; --hover-duration: 380ms; --motion-ease: cubic-bezier(.22,.75,.25,1); }
+.motion-item { opacity: 0; translate: 0 var(--reveal-distance); transition: opacity var(--reveal-duration) var(--motion-ease), translate var(--reveal-duration) var(--motion-ease), transform var(--hover-duration) var(--motion-ease), border-color 350ms ease, box-shadow 350ms ease, background-color 350ms ease; }
+.motion-item.motion-visible { opacity: 1; translate: 0 0; transition-delay: var(--motion-delay,0ms), var(--motion-delay,0ms), 0ms, 0ms, 0ms, 0ms; }
+article:hover,.features>div:hover { box-shadow: 0 12px 32px #0008, 0 0 18px #e62b4226; }
+.product-art img { transition: transform 650ms var(--motion-ease); }
+article:hover .product-art img { transform: scale(1.035); }
+@media(prefers-reduced-motion:reduce){.motion-item{opacity:1;translate:none;transition:none}article:hover,.features>div:hover,.button:hover{transform:none}.product-art img{transition:none}article:hover .product-art img{transform:none}}
