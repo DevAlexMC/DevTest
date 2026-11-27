@@ -1,0 +1,2 @@
+Coloca tus imágenes aquí con estos nombres: proyecto-1.jpg, proyecto-2.jpg, proyecto-3.jpg
+Puedes cambiar los nombres en index.html.
