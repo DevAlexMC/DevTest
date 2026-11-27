@@ -40,3 +40,10 @@ article:hover,.features>div:hover { box-shadow: 0 12px 32px #0008, 0 0 18px #e62
 .product-art img { transition: transform 650ms var(--motion-ease); }
 article:hover .product-art img { transform: scale(1.035); }
 @media(prefers-reduced-motion:reduce){.motion-item{opacity:1;translate:none;transition:none}article:hover,.features>div:hover,.button:hover{transform:none}.product-art img{transition:none}article:hover .product-art img{transform:none}}
+
+/* V10: hover independiente, incluso si se reduce el movimiento de scroll. */
+:root { --hover-scale: 1.08; --hover-duration: 400ms; }
+.products > article, .projects > article, .features > div, .button, .hover-lift { position: relative; transition: transform var(--hover-duration) ease, border-color 300ms ease, box-shadow 300ms ease, opacity var(--reveal-duration) var(--motion-ease), translate var(--reveal-duration) var(--motion-ease); }
+.products > article:hover, .projects > article:hover, .features > div:hover, .button:hover, .hover-lift:hover { transform: scale(var(--hover-scale)); z-index: 2; border-color: var(--red); }
+article:hover .product-art img { transform: none; }
+@media (prefers-reduced-motion: reduce) { .motion-item { opacity: 1; translate: none; } .products > article, .projects > article, .features > div, .button, .hover-lift { transition-duration: 0ms; } }
